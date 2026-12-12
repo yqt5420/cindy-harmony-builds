@@ -1,2 +1,42 @@
-# cindy-harmony-builds
-Unsigned HarmonyOS NEXT (CN) HAP builds from makecindy/cindy PR #14424 for personal testing &amp; self-signing.
+# Cindy 鸿蒙版构建（非官方）
+
+这里存放 Cindy 纯血鸿蒙（HarmonyOS NEXT）客户端的未签名安装包，基于官方开源仓库 [makecindy/cindy](https://github.com/makecindy/cindy) 的鸿蒙分支（[PR #14424](https://github.com/makecindy/cindy/pull/14424)）编译，平时自用，也会顺手同步官方移动端的新功能和真机修复。
+
+本仓库只提供编译好的未签名 `.hap`，不是官方发布渠道，也未上架应用市场。想了解官方鸿蒙端进展，可以直接关注上游 PR #14424。
+
+## 适用环境
+
+- HarmonyOS 5.0（API 12）及以上的纯血鸿蒙手机
+- 国内版 Cindy 账号（CN 环境），需搭配已开启远程控制的电脑端 Cindy 使用
+
+## 目前支持的功能
+
+和官方 Android/iOS 端保持同步，常用功能基本都已跑通：
+
+- 连接一台或多台电脑端 Cindy，查看、筛选和新建任务，切换模型、推理强度和权限模式
+- 对话实时流式输出，回复过程中继续发消息可以排队、调顺序、插话、编辑或取消
+- 伙伴私聊、群聊（话题、群资料、成员管理、通知设置、@ 我的消息）和伙伴语音通话
+- 斜杠命令（`/clear`、`/compact`、`/goal`、`/learn` 及已安装的技能）、附件上传、任务文件浏览，以及图片、文档和 SVG 代码块预览
+- 查看和编辑 Agent 记忆，在对话界面直接看关联 PR 状态
+- 远程桌面（可切换系统输入法与电脑全键盘）和远程终端
+
+## 下载与安装
+
+在 [Releases](https://github.com/yqt5420/cindy-harmony-builds/releases) 页面下载最新版本的 `cindy-vX.Y.Z-unsigned.hap`。
+
+仓库只分发未签名包（不含任何个人签名证书），下载后需要先用自己的证书重签再安装到手机：
+
+1. 使用 DevEco Studio、鸿蒙 `hap-sign-tool` 或常用的自签工具对 `.hap` 签名（如果使用自己的调试 Profile，按工具提示改成对应的包名即可）。
+2. 通过自签工具直接安装，或者用命令行覆盖安装：
+
+```bash
+hdc install -r your-signed.hap
+```
+
+后续升级只要包名和签名和上次一致，直接覆盖安装就行，不需要卸载，登录状态和本地缓存都会保留。默认构建包名为 `com.yqt5420.cindycn`，重签时如果改了包名，之后升级沿用同一个包名即可。
+
+## 常见问题
+
+- 搜不到或连不上电脑：先确认电脑端 Cindy 登录的是同一个账号，并在设置里打开了远程控制。
+- 部分新功能提示电脑端不支持：这边同步上游比较快，如果电脑端版本较旧，把电脑端更新到最新版一般就能正常使用。
+- 遇到闪退或显示问题：可以在 [Issues](https://github.com/yqt5420/cindy-harmony-builds/issues) 里反馈，带上机型、系统版本和复现步骤会好排查一些。
